@@ -1,148 +1,396 @@
-mkdir jwt-auth
-cd jwt-auth
-npm init -y
-npm install express mongoose bcryptjs jsonwebtoken dotenv cors
-npm install nodemon --save-dev
+````md
+<div align="center">
 
-Create Folder Structure
-jwt-auth
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=280&color=0:6C63FF,50:00D4FF,100:00F7FF&text=JWT%20Authentication%20API&fontSize=45&fontAlignY=38&fontColor=ffffff&animation=fadeIn"/>
+
+# 🔐 JWT Authentication API
+
+### Secure User Authentication & Authorization using Node.js, Express.js, MongoDB & JWT
+
+<img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=24&duration=3000&pause=1000&color=00F7FF&center=true&vCenter=true&width=800&lines=JWT+Authentication+System;Secure+REST+API;Node.js+%7C+Express.js+%7C+MongoDB;Password+Hashing+with+bcryptjs;Protected+Routes+with+Middleware"/>
+
+<br>
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Authentication-FF6B35?style=for-the-badge)
+![bcryptjs](https://img.shields.io/badge/bcryptjs-Security-2563EB?style=for-the-badge)
+
+</div>
+
+---
+
+# 🌟 Overview
+
+A secure REST API built using **Node.js**, **Express.js**, **MongoDB**, and **JSON Web Tokens (JWT)**.
+
+This project demonstrates modern backend authentication concepts including:
+
+- User Registration
+- User Login
+- JWT Authentication
+- Password Hashing
+- Protected Routes
+- User Profile Management
+- Update User Information
+- Delete User Account
+
+---
+
+# 🚀 Features
+
+| Feature | Description |
+|----------|-------------|
+| 🔑 Registration | Create a new user account |
+| 🔐 Login | Authenticate existing users |
+| 🛡️ Password Security | bcryptjs hashing |
+| 🎫 JWT Authentication | Secure token generation |
+| 🔒 Protected Routes | Middleware-based authorization |
+| 👤 User Profile | Retrieve user details |
+| ✏️ Update User | Modify user information |
+| 🗑️ Delete User | Remove user account |
+| 🌐 MongoDB Storage | Persistent database |
+
+---
+
+# 🏗️ Architecture
+
+```text
+                ╔════════════════════╗
+                ║      CLIENT        ║
+                ╚═════════╤══════════╝
+                          │
+                          ▼
+              ╔══════════════════════╗
+              ║     EXPRESS API      ║
+              ╚═════════╤════════════╝
+                        │
+
+       ┌────────────────┼────────────────┐
+
+       ▼                ▼                ▼
+
+  Register User    Login User     Protected Route
+
+       │                │                │
+
+       ▼                ▼                ▼
+
+ bcrypt Hash     Generate JWT     Verify JWT
+
+       │                │                │
+
+       └────────────────┴────────────────┘
+                        │
+                        ▼
+
+              ╔══════════════════════╗
+              ║       MONGODB        ║
+              ╚══════════════════════╝
+````
+
+---
+
+# 🛠️ Tech Stack
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MongoDB
+* Mongoose
+
+### Authentication & Security
+
+* JSON Web Token (JWT)
+* bcryptjs
+
+### Utilities
+
+* dotenv
+* cors
+* nodemon
+
+---
+
+# 📂 Project Structure
+
+```bash
+jwt-auth/
 │
 ├── server.js
+├── package.json
 ├── .env
 │
-├── models
+├── models/
 │   └── User.js
 │
-├── middleware
+├── middleware/
 │   └── auth.js
 │
-└── routes
+└── routes/
     └── authRoutes.js
+```
 
+---
 
+# ⚙️ Installation
 
+### Clone Repository
 
-Thunder Client Testing
+```bash
+git clone https://github.com/anushka-mulik/jwt-auth-api.git
 
-Base URL
+cd jwt-auth-api
+```
 
-http://localhost:5000/api/auth
-1. POST Register
+### Install Dependencies
 
-Method:
+```bash
+npm install
+```
 
-POST
+### Configure Environment Variables
 
-URL:
+Create a `.env` file in the root directory:
 
-http://localhost:5000/api/auth/register
+```env
+PORT=5000
 
-Body → JSON
+MONGO_URI=your_mongodb_connection_string
 
+JWT_SECRET=your_secret_key
+```
+
+### Run Development Server
+
+```bash
+npm run dev
+```
+
+### Run Production Server
+
+```bash
+npm start
+```
+
+---
+
+# 🔑 API Endpoints
+
+| Method | Endpoint             | Description      |
+| ------ | -------------------- | ---------------- |
+| POST   | `/api/auth/register` | Register User    |
+| POST   | `/api/auth/login`    | Login User       |
+| GET    | `/api/auth/profile`  | Get User Profile |
+| PUT    | `/api/auth/update`   | Update User      |
+| DELETE | `/api/auth/delete`   | Delete User      |
+
+---
+
+# 📝 Register User
+
+### Endpoint
+
+```http
+POST /api/auth/register
+```
+
+### Request Body
+
+```json
 {
-  "name":"John",
-  "email":"john@gmail.com",
-  "password":"123456"
+  "name": "Anushka",
+  "email": "anushka@example.com",
+  "password": "password123"
 }
+```
 
-Response:
+### Response
 
+```json
 {
-  "message":"User Registered"
+  "message": "User Registered"
 }
-2. POST Login
+```
 
-Method:
+---
 
-POST
+# 🔓 Login User
 
-URL:
+### Endpoint
 
-http://localhost:5000/api/auth/login
+```http
+POST /api/auth/login
+```
 
-Body:
+### Request Body
 
+```json
 {
-  "email":"john@gmail.com",
-  "password":"123456"
+  "email": "anushka@example.com",
+  "password": "password123"
 }
+```
 
-Response:
+### Response
 
+```json
 {
-  "message":"Login Successful",
-  "token":"eyJhbGciOi..."
+  "message": "Login Successful",
+  "token": "jwt_token_here"
 }
+```
 
-Copy token.
+---
 
-3. GET Profile
+# 👤 Get Profile
 
-Method:
+### Endpoint
 
-GET
+```http
+GET /api/auth/profile
+```
 
-URL:
+### Header
 
-http://localhost:5000/api/auth/profile
+```http
+Authorization: Bearer <jwt_token>
+```
 
-Headers:
+---
 
-Authorization : paste_token_here
+# ✏️ Update User
 
-Send Request.
+### Endpoint
 
-Response:
+```http
+PUT /api/auth/update
+```
 
-{
-  "_id":"...",
-  "name":"John",
-  "email":"john@gmail.com"
-}
+### Header
 
-This proves JWT validation middleware works.
+```http
+Authorization: Bearer <jwt_token>
+```
 
-4. PUT Update User
+---
 
-Method:
+# 🗑️ Delete User
 
-PUT
+### Endpoint
 
-URL:
+```http
+DELETE /api/auth/delete
+```
 
-http://localhost:5000/api/auth/update
+### Header
 
-Headers:
+```http
+Authorization: Bearer <jwt_token>
+```
 
-Authorization : paste_token_here
+---
 
-Body:
+# 🔒 Authentication Flow
 
-{
-  "name":"John Updated"
-}
+```text
+Register User
+      │
+      ▼
+Hash Password
+      │
+      ▼
+Store in MongoDB
+      │
+      ▼
+Login User
+      │
+      ▼
+Generate JWT Token
+      │
+      ▼
+Send Token to Client
+      │
+      ▼
+Protected Route Access
+      │
+      ▼
+Verify JWT Middleware
+      │
+      ▼
+Authorized User
+```
 
-Response:
+---
 
-{
-  "message":"Updated"
-}
-5. DELETE User
+# 🧪 Testing
 
-Method:
+You can test the API using:
 
-DELETE
+* Thunder Client
+* Postman
+* Insomnia
 
-URL:
+### Example Authorization Header
 
-http://localhost:5000/api/auth/delete
+```http
+Authorization: Bearer <jwt_token>
+```
 
-Headers:
+---
 
-Authorization : paste_token_here
+# 🎯 Skills Demonstrated
 
-Response:
+✅ REST API Development
 
-{
-  "message":"User Deleted"
-}
+✅ JWT Authentication
+
+✅ Password Hashing with bcryptjs
+
+✅ MongoDB Integration
+
+✅ Express Middleware
+
+✅ CRUD Operations
+
+✅ Backend Security
+
+✅ Environment Variable Management
+
+---
+
+# 📈 Future Enhancements
+
+* Refresh Tokens
+* Email Verification
+* Password Reset
+* Role-Based Authorization
+* Swagger Documentation
+* Docker Support
+* Automated Testing
+
+---
+
+# 👩‍💻 Author
+
+## Anushka Mulik
+
+Backend Developer | Node.js Enthusiast
+
+Passionate about building secure and scalable backend applications.
+
+---
+
+<div align="center">
+
+### ⭐ Star this repository if you found it useful!
+
+### 🚀 Built with Node.js, Express.js, MongoDB & JWT
+
+</div>
+```

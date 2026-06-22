@@ -1,4 +1,3 @@
-````md
 <div align="center">
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=280&color=0:6C63FF,50:00D4FF,100:00F7FF&text=JWT%20Authentication%20API&fontSize=45&fontAlignY=38&fontColor=ffffff&animation=fadeIn"/>
@@ -9,111 +8,113 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=24&duration=3000&pause=1000&color=00F7FF&center=true&vCenter=true&width=800&lines=JWT+Authentication+System;Secure+REST+API;Node.js+%7C+Express.js+%7C+MongoDB;Password+Hashing+with+bcryptjs;Protected+Routes+with+Middleware"/>
 
-<br>
+<br/>
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-Authentication-FF6B35?style=for-the-badge)
-![bcryptjs](https://img.shields.io/badge/bcryptjs-Security-2563EB?style=for-the-badge)
+<img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,javascript,git,github,vscode" />
+
+<br/><br/>
+
+![GitHub Stars](https://img.shields.io/github/stars/anushka-mulik/jwt-auth-api?style=for-the-badge)
+![GitHub Forks](https://img.shields.io/github/forks/anushka-mulik/jwt-auth-api?style=for-the-badge)
+![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)
 
 </div>
 
 ---
 
-# 🌟 Overview
+# 🚀 Project Overview
 
-A secure REST API built using **Node.js**, **Express.js**, **MongoDB**, and **JSON Web Tokens (JWT)**.
+JWT Authentication API is a secure backend application built using:
 
-This project demonstrates modern backend authentication concepts including:
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+- bcryptjs
+
+This project implements a complete authentication system with:
 
 - User Registration
 - User Login
-- JWT Authentication
+- JWT Token Authentication
 - Password Hashing
 - Protected Routes
-- User Profile Management
-- Update User Information
-- Delete User Account
+- Profile Management
+- User Update
+- Account Deletion
 
 ---
 
-# 🚀 Features
+# ✨ Features
 
 | Feature | Description |
-|----------|-------------|
-| 🔑 Registration | Create a new user account |
-| 🔐 Login | Authenticate existing users |
-| 🛡️ Password Security | bcryptjs hashing |
-| 🎫 JWT Authentication | Secure token generation |
-| 🔒 Protected Routes | Middleware-based authorization |
-| 👤 User Profile | Retrieve user details |
-| ✏️ Update User | Modify user information |
-| 🗑️ Delete User | Remove user account |
-| 🌐 MongoDB Storage | Persistent database |
+|---|---|
+| 🔑 Register | Create a new user account |
+| 🔐 Login | Authenticate users securely |
+| 🛡 Password Hashing | Secure password storage using bcryptjs |
+| 🎫 JWT Authentication | Token-based authorization |
+| 🔒 Protected Routes | Middleware-based route security |
+| 👤 Profile API | Fetch authenticated user details |
+| ✏ Update User | Modify user information |
+| 🗑 Delete User | Remove user account |
+| 🌐 MongoDB | Database persistence |
 
 ---
 
-# 🏗️ Architecture
+# 🏗️ Application Architecture
 
 ```text
-                ╔════════════════════╗
-                ║      CLIENT        ║
-                ╚═════════╤══════════╝
-                          │
-                          ▼
-              ╔══════════════════════╗
-              ║     EXPRESS API      ║
-              ╚═════════╤════════════╝
-                        │
+                 CLIENT
+                    |
+                    |
+                    ▼
 
-       ┌────────────────┼────────────────┐
+             EXPRESS SERVER
 
-       ▼                ▼                ▼
+                    |
+       ┌────────────┼────────────┐
+       ▼            ▼            ▼
 
-  Register User    Login User     Protected Route
+   REGISTER       LOGIN     PROTECTED ROUTES
 
-       │                │                │
+       |            |            |
 
-       ▼                ▼                ▼
+       ▼            ▼            ▼
 
- bcrypt Hash     Generate JWT     Verify JWT
+ bcrypt Hash    Generate JWT   Verify JWT
 
-       │                │                │
+                    |
+                    ▼
 
-       └────────────────┴────────────────┘
-                        │
-                        ▼
-
-              ╔══════════════════════╗
-              ║       MONGODB        ║
-              ╚══════════════════════╝
-````
+              MongoDB Database
+```
 
 ---
 
 # 🛠️ Tech Stack
 
-### Backend
+## Backend
 
-* Node.js
-* Express.js
+- Node.js
+- Express.js
 
-### Database
+## Database
 
-* MongoDB
-* Mongoose
+- MongoDB
+- Mongoose
 
-### Authentication & Security
+## Authentication
 
-* JSON Web Token (JWT)
-* bcryptjs
+- JSON Web Token (JWT)
+- bcryptjs
 
-### Utilities
+## Development Tools
 
-* dotenv
-* cors
-* nodemon
+- Nodemon
+- Thunder Client
+- dotenv
+- cors
 
 ---
 
@@ -121,6 +122,7 @@ This project demonstrates modern backend authentication concepts including:
 
 ```bash
 jwt-auth/
+
 │
 ├── server.js
 ├── package.json
@@ -138,9 +140,9 @@ jwt-auth/
 
 ---
 
-# ⚙️ Installation
+# ⚙️ Installation & Setup
 
-### Clone Repository
+## 1. Clone Repository
 
 ```bash
 git clone https://github.com/anushka-mulik/jwt-auth-api.git
@@ -148,15 +150,19 @@ git clone https://github.com/anushka-mulik/jwt-auth-api.git
 cd jwt-auth-api
 ```
 
-### Install Dependencies
+---
+
+## 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Configure Environment Variables
+---
 
-Create a `.env` file in the root directory:
+## 3. Environment Variables
+
+Create a `.env` file:
 
 ```env
 PORT=5000
@@ -166,38 +172,38 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
 ```
 
-### Run Development Server
+---
+
+## 4. Run Application
+
+Development:
 
 ```bash
 npm run dev
 ```
 
-### Run Production Server
+Production:
 
 ```bash
 npm start
 ```
 
----
+Server:
 
-# 🔑 API Endpoints
-
-| Method | Endpoint             | Description      |
-| ------ | -------------------- | ---------------- |
-| POST   | `/api/auth/register` | Register User    |
-| POST   | `/api/auth/login`    | Login User       |
-| GET    | `/api/auth/profile`  | Get User Profile |
-| PUT    | `/api/auth/update`   | Update User      |
-| DELETE | `/api/auth/delete`   | Delete User      |
+```
+http://localhost:5000
+```
 
 ---
 
-# 📝 Register User
+# 🔑 API Documentation
 
-### Endpoint
+## Register User
 
-```http
-POST /api/auth/register
+### POST
+
+```
+/api/auth/register
 ```
 
 ### Request Body
@@ -205,35 +211,27 @@ POST /api/auth/register
 ```json
 {
   "name": "Anushka",
-  "email": "anushka@example.com",
-  "password": "password123"
-}
-```
-
-### Response
-
-```json
-{
-  "message": "User Registered"
+  "email": "anushka@gmail.com",
+  "password": "123456"
 }
 ```
 
 ---
 
-# 🔓 Login User
+## Login User
 
-### Endpoint
+### POST
 
-```http
-POST /api/auth/login
+```
+/api/auth/login
 ```
 
 ### Request Body
 
 ```json
 {
-  "email": "anushka@example.com",
-  "password": "password123"
+  "email": "anushka@gmail.com",
+  "password": "123456"
 }
 ```
 
@@ -248,149 +246,144 @@ POST /api/auth/login
 
 ---
 
-# 👤 Get Profile
+## Get Profile
 
-### Endpoint
+### GET
 
-```http
-GET /api/auth/profile
+```
+/api/auth/profile
 ```
 
-### Header
+Header:
 
-```http
-Authorization: Bearer <jwt_token>
 ```
-
----
-
-# ✏️ Update User
-
-### Endpoint
-
-```http
-PUT /api/auth/update
-```
-
-### Header
-
-```http
-Authorization: Bearer <jwt_token>
+Authorization: Bearer <token>
 ```
 
 ---
 
-# 🗑️ Delete User
+## Update User
 
-### Endpoint
+### PUT
 
-```http
-DELETE /api/auth/delete
+```
+/api/auth/update
 ```
 
-### Header
+Header:
 
-```http
-Authorization: Bearer <jwt_token>
+```
+Authorization: Bearer <token>
 ```
 
 ---
 
-# 🔒 Authentication Flow
+## Delete User
+
+### DELETE
+
+```
+/api/auth/delete
+```
+
+Header:
+
+```
+Authorization: Bearer <token>
+```
+
+---
+
+# 🔐 Authentication Flow
 
 ```text
-Register User
-      │
-      ▼
-Hash Password
-      │
-      ▼
-Store in MongoDB
-      │
-      ▼
-Login User
-      │
-      ▼
+User Registration
+
+        ↓
+
+Password Hashing
+
+        ↓
+
+Save User in MongoDB
+
+        ↓
+
+User Login
+
+        ↓
+
 Generate JWT Token
-      │
-      ▼
-Send Token to Client
-      │
-      ▼
-Protected Route Access
-      │
-      ▼
-Verify JWT Middleware
-      │
-      ▼
-Authorized User
+
+        ↓
+
+Send Token
+
+        ↓
+
+JWT Middleware Verification
+
+        ↓
+
+Access Protected Routes
 ```
 
 ---
 
-# 🧪 Testing
+# 🧪 API Testing
 
-You can test the API using:
+Tested using:
 
-* Thunder Client
-* Postman
-* Insomnia
+- Thunder Client
+- Postman
 
-### Example Authorization Header
+Protected request header:
 
-```http
-Authorization: Bearer <jwt_token>
+```
+Authorization: Bearer <JWT_TOKEN>
 ```
 
 ---
 
 # 🎯 Skills Demonstrated
 
-✅ REST API Development
-
-✅ JWT Authentication
-
-✅ Password Hashing with bcryptjs
-
-✅ MongoDB Integration
-
-✅ Express Middleware
-
-✅ CRUD Operations
-
-✅ Backend Security
-
-✅ Environment Variable Management
+✅ REST API Development  
+✅ JWT Authentication  
+✅ Password Security  
+✅ Express Middleware  
+✅ MongoDB Integration  
+✅ CRUD Operations  
+✅ Backend Architecture  
+✅ Environment Configuration  
 
 ---
 
-# 📈 Future Enhancements
+# 🔮 Future Improvements
 
-* Refresh Tokens
-* Email Verification
-* Password Reset
-* Role-Based Authorization
-* Swagger Documentation
-* Docker Support
-* Automated Testing
+- Refresh Token System
+- Email Verification
+- Password Reset
+- Role Based Authentication
+- Swagger Documentation
+- Docker Deployment
+- Automated Testing
 
 ---
 
-# 👩‍💻 Author
+# 👨‍💻 Author
 
 ## Anushka Mulik
 
 Backend Developer | Node.js Enthusiast
 
-Passionate about building secure and scalable backend applications.
+Building secure and scalable backend applications.
 
 ---
 
 <div align="center">
 
-### ⭐ Star this repository if you found it useful!
+⭐ If you like this project, consider starring the repository!
 
-### 🚀 Built with Node.js, Express.js, MongoDB & JWT
+Built with ❤️ using Node.js + Express.js + MongoDB + JWT
 
 </div>
-```
